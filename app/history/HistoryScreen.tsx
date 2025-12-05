@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { 
   View, 
   Text, 
@@ -9,6 +9,8 @@ import {
   SafeAreaView
 } from 'react-native';
 import { Bell, Search } from 'lucide-react-native';
+import HistoryDetailScreen from './HistoryDetailScreen';
+import Profile from '../../components/profile';
 
 interface HistoryItem {
   id: number;
@@ -16,11 +18,15 @@ interface HistoryItem {
   date: string;
   invested: string;
   roi: string;
-  status: 'Completed' | 'Ongoing';
+  status: 'Completed' | 'Ongoing' | 'Pending';
   image: string;
+  investors?: number;
+  fundingGoal?: string;
 }
 
 export default function HistoryScreen() {
+  const [selectedItem, setSelectedItem] = useState<HistoryItem | null>(null);
+
   const historyItems: HistoryItem[] = [
     {
       id: 1,
@@ -29,7 +35,9 @@ export default function HistoryScreen() {
       invested: 'LKR 25,000.00',
       roi: 'ROI 12%',
       status: 'Completed',
-      image: 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=800&h=400&fit=crop'
+      image: 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=800&h=400&fit=crop',
+      investors: 150,
+      fundingGoal: 'LKR 8,000,000'
     },
     {
       id: 2,
@@ -38,31 +46,44 @@ export default function HistoryScreen() {
       invested: 'LKR 25,000.00',
       roi: 'ROI 12%',
       status: 'Ongoing',
-      image: 'https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=800&h=400&fit=crop'
+      image: 'https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=800&h=400&fit=crop',
+      investors: 150,
+      fundingGoal: 'LKR 8,000,000'
+    },
+    {
+      id: 3,
+      title: 'Ramp raises $500 million at $22.5 billion ...',
+      date: '10 Oct 2025',
+      invested: 'LKR 25,000.00',
+      roi: 'ROI 12%',
+      status: 'Pending',
+      image: 'https://images.unsplash.com/photo-1560472355-536de3962603?w=800&h=400&fit=crop',
+      investors: 150,
+      fundingGoal: 'LKR 8,000,000'
     }
   ];
+
+  // Calculate progress based on status
+  const getProgress = (status: string) => {
+    if (status === 'Completed') return 100;
+    if (status === 'Ongoing') return 45;
+    return 0;
+  };
+
+  // Show detail screen if an item is selected
+  if (selectedItem) {
+    return <HistoryDetailScreen item={selectedItem} onBack={() => setSelectedItem(null)} />;
+  }
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: '#f9fafb' }}>
       <ScrollView style={{ flex: 1 }}>
         {/* Header */}
         <View style={{ paddingHorizontal: 24, paddingTop: 16, paddingBottom: 16, backgroundColor: 'white' }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <View style={{ width: 48, height: 48, marginRight: 12, backgroundColor: '#d1d5db', borderRadius: 24 }}>
-                <Image
-                  source={{ uri: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop' }}
-                  style={{ width: 48, height: 48, borderRadius: 24 }}
-                />
-              </View>
-              <View>
-                <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#111827' }}>Supun Gimhan</Text>
-                <Text style={{ fontSize: 14, color: '#6b7280' }}>Founder & chairman at Pixel Wave</Text>
-              </View>
+          <View style={{ paddingHorizontal: 24, paddingTop: 16, paddingBottom: 16, backgroundColor: 'white' }}>
+            <View style={{ marginBottom: 24 }}>
+              <Profile onBellPress={() => {}} />
             </View>
-            <TouchableOpacity style={{ alignItems: 'center', justifyContent: 'center', width: 40, height: 40 }}>
-              <Bell size={24} color="#000" />
-            </TouchableOpacity>
           </View>
 
           {/* Search Bar */}
@@ -85,111 +106,165 @@ export default function HistoryScreen() {
 
         {/* History Items */}
         <View style={{ paddingHorizontal: 24, paddingTop: 24, paddingBottom: 100 }}>
-          {historyItems.map((item) => (
-            <View
-              key={item.id}
-              style={{
-                backgroundColor: 'white',
-                borderRadius: 24,
-                marginBottom: 16,
-                overflow: 'hidden',
-                shadowColor: '#000',
-                shadowOffset: { width: 0, height: 2 },
-                shadowOpacity: 0.1,
-                shadowRadius: 8,
-                elevation: 3
-              }}
-            >
-              {/* Image */}
-              <Image
-                source={{ uri: item.image }}
-                style={{ width: '100%', height: 200 }}
-                resizeMode="cover"
-              />
-              
-              {/* Logo Badge */}
-              <View style={{
-                position: 'absolute',
-                right: 16,
-                top: 160,
-                width: 56,
-                height: 56,
-                backgroundColor: 'white',
-                borderRadius: 28,
-                justifyContent: 'center',
-                alignItems: 'center',
-                shadowColor: '#000',
-                shadowOffset: { width: 0, height: 2 },
-                shadowOpacity: 0.1,
-                shadowRadius: 4,
-                elevation: 3
-              }}>
-                <Text style={{ fontSize: 24 }}>🌾</Text>
-              </View>
-
-              {/* Content */}
-              <View style={{ padding: 16 }}>
-                <Text style={{
-                  fontSize: 16,
-                  fontWeight: 'bold',
-                  color: '#111827',
-                  marginBottom: 8
-                }}>
-                  {item.title}
-                </Text>
+          {historyItems.map((item) => {
+            const progress = getProgress(item.status);
+            
+            return (
+              <TouchableOpacity
+                key={item.id}
+                onPress={() => setSelectedItem(item)}
+                style={{
+                  backgroundColor: 'white',
+                  borderRadius: 16,
+                  marginBottom: 16,
+                  overflow: 'hidden',
+                  shadowColor: '#000',
+                  shadowOffset: { width: 0, height: 2 },
+                  shadowOpacity: 0.1,
+                  shadowRadius: 8,
+                  elevation: 3
+                }}
+              >
+                {/* Image */}
+                <Image
+                  source={{ uri: item.image }}
+                  style={{ width: '100%', height: 140 }}
+                  resizeMode="cover"
+                />
                 
-                <Text style={{
-                  fontSize: 14,
-                  color: '#6b7280',
-                  marginBottom: 16
-                }}>
-                  {item.date}
-                </Text>
-
-                {/* Investment Details */}
+                {/* Logo Badge */}
                 <View style={{
-                  flexDirection: 'row',
-                  justifyContent: 'space-between',
+                  position: 'absolute',
+                  right: 16,
+                  top: 100,
+                  width: 50,
+                  height: 50,
+                  backgroundColor: 'white',
+                  borderRadius: 25,
+                  justifyContent: 'center',
                   alignItems: 'center',
-                  marginBottom: 8
+                  shadowColor: '#000',
+                  shadowOffset: { width: 0, height: 2 },
+                  shadowOpacity: 0.1,
+                  shadowRadius: 4,
+                  elevation: 3
                 }}>
+                  <Text style={{ fontSize: 22 }}>🌾</Text>
+                </View>
+
+                {/* Content */}
+                <View style={{ padding: 12, paddingTop: 10 }}>
                   <Text style={{
-                    fontSize: 14,
-                    color: '#111827'
+                    fontSize: 13,
+                    fontWeight: '600',
+                    color: '#111827',
+                    marginBottom: 2,
+                    lineHeight: 17
                   }}>
-                    Invested : <Text style={{ fontWeight: 'bold' }}>{item.invested}</Text>
+                    {item.title}
                   </Text>
                   
+                  <Text 
+                    style={{
+                      fontSize: 10,
+                      color: '#6b7280',
+                      marginBottom: 8,
+                      lineHeight: 14
+                    }}
+                    numberOfLines={2}
+                  >
+                    At ODD Eric Gyamfi puts the company raised another $500 million to "pick up the pace" in redefining financial operations through AI.
+                  </Text>
+
+                  {/* Investors Count and Funding Goal Row */}
                   <View style={{
                     flexDirection: 'row',
-                    alignItems: 'center'
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    marginBottom: 6
                   }}>
+                    <View style={{
+                      flexDirection: 'row',
+                      alignItems: 'center'
+                    }}>
+                      <View style={{
+                        width: 4,
+                        height: 4,
+                        borderRadius: 2,
+                        backgroundColor: '#f59e0b',
+                        marginRight: 4
+                      }} />
+                      <Text style={{
+                        fontSize: 10,
+                        color: '#6b7280',
+                        fontWeight: '500'
+                      }}>
+                        {item.investors} Investors
+                      </Text>
+                    </View>
+                    
                     <Text style={{
-                      fontSize: 14,
-                      color: '#6b7280',
+                      fontSize: 10,
+                      color: '#111827',
+                      fontWeight: '600'
+                    }}>
+                      {item.fundingGoal}
+                    </Text>
+                  </View>
+
+                  {/* Progress Bar and Status Row */}
+                  <View style={{
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    justifyContent: 'space-between'
+                  }}>
+                    {/* Progress Bar */}
+                    <View style={{
+                      flex: 1,
+                      height: 4,
+                      backgroundColor: '#e5e7eb',
+                      borderRadius: 10,
+                      overflow: 'hidden',
                       marginRight: 8
                     }}>
-                      {item.roi}
+                      <View style={{
+                        height: '100%',
+                        width: `${progress}%`,
+                        backgroundColor: item.status === 'Completed' ? '#06A819' : item.status === 'Ongoing' ? '#f59e0b' : '#6b7280',
+                        borderRadius: 10
+                      }} />
+                    </View>
+
+                    {/* Percentage */}
+                    <Text style={{
+                      fontSize: 10,
+                      fontWeight: '700',
+                      color: item.status === 'Completed' ? '#06A819' : item.status === 'Ongoing' ? '#f59e0b' : '#6b7280',
+                      marginRight: 8,
+                      minWidth: 32
+                    }}>
+                      {progress}%
                     </Text>
-                    
+
+                    {/* Status Badge with Icon */}
                     <View style={{
                       flexDirection: 'row',
                       alignItems: 'center',
-                      backgroundColor: item.status === 'Completed' ? '#10b981' : '#f59e0b',
-                      paddingHorizontal: 12,
-                      paddingVertical: 4,
-                      borderRadius: 12
                     }}>
-                      <View style={{
-                        width: 6,
-                        height: 6,
-                        borderRadius: 3,
-                        backgroundColor: 'white',
-                        marginRight: 6
-                      }} />
+                      <Image 
+                        source={
+                          item.status === 'Completed' 
+                            ? require('../../assets/icons/Completed.png')
+                            : item.status === 'Ongoing'
+                            ? require('../../assets/icons/Ongoing.png')
+                            : require('../../assets/icons/Pending.png')
+                        }
+                        style={{ width: 12, height: 12, marginRight: 3 }}
+                        resizeMode="contain"
+                      />
                       <Text style={{
-                        color: 'white',
-                        fontSize: 12,
+                        color: item.status === 'Completed' ? '#06A819' : item.status === 'Ongoing' ? '#f59e0b' : '#6b7280',
+                        fontSize: 10,
                         fontWeight: '600'
                       }}>
                         {item.status}
@@ -197,9 +272,9 @@ export default function HistoryScreen() {
                     </View>
                   </View>
                 </View>
-              </View>
-            </View>
-          ))}
+              </TouchableOpacity>
+            );
+          })}
         </View>
       </ScrollView>
     </SafeAreaView>

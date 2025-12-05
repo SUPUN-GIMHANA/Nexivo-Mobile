@@ -7,6 +7,7 @@ import {
   SafeAreaView
 } from 'react-native';
 import { ArrowLeft, ChevronRight, CreditCard, Building2 } from 'lucide-react-native';
+import { useRouter } from 'expo-router';
 
 interface WithdrawalMethod {
   id: number;
@@ -19,11 +20,18 @@ interface WithdrawalMethod {
   bankName?: string;
 }
 
-interface WithdrawScreenProps {
-  onBack: () => void;
-}
+export default function WithdrawScreen() {
+  const router = useRouter();
+  
+  const handleBack = () => {
+    router.back();
+  };
 
-export default function WithdrawScreen({ onBack }: WithdrawScreenProps) {
+  const handleViewAll = () => {
+    // Navigate to the withdrawal history route that exists in the app folder
+    router.push('/wallet/WithdrawalHistoryScreenProps' as any);
+  };
+
   const withdrawalMethods: WithdrawalMethod[] = [
     {
       id: 1,
@@ -75,7 +83,7 @@ export default function WithdrawScreen({ onBack }: WithdrawScreenProps) {
         borderBottomColor: '#e5e7eb'
       }}>
         <TouchableOpacity 
-          onPress={onBack}
+          onPress={handleBack}
           style={{ 
             width: 40, 
             height: 40, 
@@ -137,12 +145,8 @@ export default function WithdrawScreen({ onBack }: WithdrawScreenProps) {
                 (on 02 Oct 2025)
               </Text>
             </View>
-            <TouchableOpacity>
-              <Text style={{ 
-                fontSize: 14, 
-                fontWeight: '600', 
-                color: '#3b82f6'
-              }}>
+            <TouchableOpacity onPress={handleViewAll}>
+              <Text style={{ fontSize: 14, fontWeight: '600', color: '#3b82f6' }}>
                 View All
               </Text>
             </TouchableOpacity>
@@ -243,6 +247,14 @@ export default function WithdrawScreen({ onBack }: WithdrawScreenProps) {
           {otherMethods.map((method) => (
             <TouchableOpacity
               key={method.id}
+              onPress={() => {
+                // Navigate to CardWithdrawal for card methods, BankWithdrawal for transfer
+                if (method.icon === 'card') {
+                  router.push('/wallet/CardWithdrawalScreen' as any);
+                } else if (method.icon === 'transfer') {
+                  router.push('/wallet/BankWithdrawal' as any);
+                }
+              }}
               style={{
                 backgroundColor: 'white',
                 borderRadius: 16,

@@ -12,12 +12,12 @@ const PrivacyPolicyScreen = () => {
     const renderSection = (section: any, index: number) => {
         return (
             <View key={index} className="mb-6">
-                <Text className='text-lg font-bold mt-4 mb-2'>{section.title}</Text>
-                <Text className='text-gray-600 text-justify mb-3'>
+                <Text className='mt-4 mb-2 text-lg font-bold'>{section.title}</Text>
+                <Text className='mb-3 text-justify text-gray-600'>
                     {section.content}
                 </Text>
                 {section.subsections && section.subsections.map((subsection: string, subIndex: number) => (
-                    <Text key={subIndex} className='text-gray-600 text-justify mb-2 ml-2'>
+                    <Text key={subIndex} className='mb-2 ml-2 text-justify text-gray-600'>
                         {subsection.split('\n').map((line, lineIndex) => (
                             <Text key={lineIndex}>
                                 {line}
@@ -33,7 +33,7 @@ const PrivacyPolicyScreen = () => {
     // Custom Checkbox Component
     const CustomCheckbox = ({ checked, onToggle }: { checked: boolean; onToggle: () => void }) => {
         return (
-            <TouchableOpacity onPress={onToggle} className="w-6 h-6 border-2 border-gray-400 rounded-md flex justify-center items-center">
+            <TouchableOpacity onPress={onToggle} className="flex items-center justify-center w-6 h-6 border-2 border-gray-400 rounded-md">
                 {checked && <View className="w-3 h-3 bg-[#112486] rounded-sm" />}
             </TouchableOpacity>
         );
@@ -41,14 +41,14 @@ const PrivacyPolicyScreen = () => {
 
     return (
         <>
-            <View className='w-screen h-screen flex justify-start items-center'>
+            <View className='flex items-center justify-start w-screen h-screen'>
                 <BackComponent
                     onBackClick={() => router.replace("/auth/ProfileTypeScreen")}
                     label="Privacy Policy - The Investor"
                     comment={`Updated on ${privacyPolicyLastUpdated}`}
                 />
 
-                <ScrollView className='w-full flex-1 px-6 p-10'>
+                <ScrollView className='flex-1 w-full p-10 px-6'>
                     {privacyPolicyData.map((section, index) =>
                         renderSection(section, index)
                     )}
@@ -59,7 +59,7 @@ const PrivacyPolicyScreen = () => {
                         checked={isEnable}
                         onToggle={() => setEnable(!isEnable)}
                     />
-                    <Text className='text-gray-600 font-bold'>
+                    <Text className='font-bold text-gray-600'>
                         I have read and agree to the Privacy Policy and Terms of Service.
                     </Text>
                 </View>
@@ -67,10 +67,10 @@ const PrivacyPolicyScreen = () => {
                 {isEnable ? (
                     <View className='w-full p-10'>
                         <TouchableOpacity
-                            onPress={() => router.push("/auth/Investor/SignUpScreen")}
+                            onPress={() => router.push("/auth/signup/SignUpScreen")}
                             className='bg-[#112486] w-full h-16 flex justify-center items-center rounded-xl'
                         >
-                            <Text className='text-white font-bold text-xl'>Next</Text>
+                            <Text className='text-xl font-bold text-white'>Next</Text>
                         </TouchableOpacity>
                     </View>
                 ) : (
@@ -79,7 +79,7 @@ const PrivacyPolicyScreen = () => {
                             className='bg-[#32323327] w-full h-16 flex justify-center items-center rounded-xl'
                             disabled
                         >
-                            <Text className='text-gray-500 font-bold text-xl'>Next</Text>
+                            <Text className='text-xl font-bold text-gray-500'>Next</Text>
                         </TouchableOpacity>
                     </View>
                 )}

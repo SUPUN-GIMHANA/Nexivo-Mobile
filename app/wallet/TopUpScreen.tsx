@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { 
   View, 
   Text, 
@@ -7,6 +7,8 @@ import {
   SafeAreaView
 } from 'react-native';
 import { ArrowLeft, ChevronRight, CreditCard } from 'lucide-react-native';
+import CreditCardTopUpScreen from './CreditCardTopUpScreen';
+import CardDetailsScreen from './CardDetailsScreen';
 
 interface PaymentMethod {
   id: number;
@@ -23,6 +25,11 @@ interface TopUpScreenProps {
 }
 
 export default function TopUpScreen({ onBack }: TopUpScreenProps) {
+  const [showCreditCard, setShowCreditCard] = useState(false);
+  const [showCardDetails, setShowCardDetails] = useState(false);
+  const [showQuickSummary, setShowQuickSummary] = useState(false);
+  const [selectedAmount, setSelectedAmount] = useState('1000');
+
   const paymentMethods: PaymentMethod[] = [
     {
       id: 1,
@@ -44,6 +51,26 @@ export default function TopUpScreen({ onBack }: TopUpScreenProps) {
 
   const savedMethods = paymentMethods.filter(m => m.type === 'saved');
   const otherMethods = paymentMethods.filter(m => m.type === 'other');
+
+  // Show Card Details Screen if active (for Visa card)
+  if (showCardDetails) {
+    return <CreditCardTopUpScreen onBack={() => setShowCardDetails(false)} onNavigateToWallet={onBack} />;
+  }
+
+  // Show Credit Card Screen if active (for other cards)
+  if (showCreditCard) {
+    return <CardDetailsScreen onBack={() => setShowCreditCard(false)} onNavigateToWallet={onBack} />;
+  }
+
+  const handlePaymentMethodPress = (method: PaymentMethod) => {
+    if (method.type === 'saved' && method.icon === 'visa') {
+      // Navigate to CardDetailsScreen for saved Visa cards
+      setShowCardDetails(true);
+    } else {
+      // Navigate to CreditCardTopUpScreen for other payment methods
+      setShowCreditCard(true);
+    }
+  };
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: '#f9fafb' }}>
@@ -94,6 +121,7 @@ export default function TopUpScreen({ onBack }: TopUpScreenProps) {
           {savedMethods.map((method) => (
             <TouchableOpacity
               key={method.id}
+              onPress={() => handlePaymentMethodPress(method)}
               style={{
                 backgroundColor: 'white',
                 borderRadius: 16,
@@ -166,6 +194,7 @@ export default function TopUpScreen({ onBack }: TopUpScreenProps) {
           {otherMethods.map((method) => (
             <TouchableOpacity
               key={method.id}
+              onPress={() => handlePaymentMethodPress(method)}
               style={{
                 backgroundColor: 'white',
                 borderRadius: 16,

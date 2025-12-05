@@ -1,3 +1,4 @@
+import React from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { useState, useEffect } from 'react';
 import { useFonts, Kavoon_400Regular } from '@expo-google-fonts/kavoon';
@@ -34,7 +35,7 @@ export default function App() {
     return (
       <>
         <SplashScreen />
-        <StatusBar style="dark" />
+        <StatusBar style="light"/>
       </>
     );
   }

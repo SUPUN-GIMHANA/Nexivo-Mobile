@@ -1,0 +1,255 @@
+[
+  {
+    "id": 1,
+    "title": "Ramp raises $500 million at $22.5 billion ...",
+    "image": "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=1200&q=80",
+    "investors": 150,
+    "amount": "LKR 8,000,000",
+    "amountValue": 8000000,
+    "progress": 100,
+    "status": "Completed",
+    "createdAt": "2025-02-01",
+    "overview": "A successful early-stage project that secured its full funding and was fully executed. This investment focused on scaling a locally developed financial technology (FinTech) platform specializing in B2B payment solutions and credit issuance for SMEs.",
+    "projectProgress": [
+      "Total Funding Goal: LKR 8,000,000",
+      "Funds Raised: LKR 8,000,000 (100%)",
+      "Completion Status: 100% Completed",
+      "Project Duration: 9 Months",
+      "Months Elapsed: 9"
+    ],
+    "investmentSummary": [
+      "Acquisition of 10,000 new SME clients",
+      "Successful launch of the new credit line product",
+      "Technology platform integration completed",
+      "Achieved $10M in transaction volume within the first year"
+    ],
+    "investorInsights": {
+      "totalInvestors": 150,
+      "averageInvestment": "LKR 53,333",
+      "highestInvestment": "LKR 500,000",
+      "expectedROI": "18% per annum"
+    },
+    "documentsAvailable": [
+      { "name": "Final Audit Report", "url": "" },
+      { "name": "Product Launch Report", "url": "" }
+    ],
+    "riskLevel": "Low",
+    "category": "FinTech",
+    "location": "Colombo, Western Province, Sri Lanka",
+    "expectedFinalCompletion": "Completed",
+    "roi": "18%"
+  },
+  {
+    "id": 2,
+    "title": "Sustainable Farm Expansion Project",
+    "image": "https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=1200&q=80",
+    "investors": 220,
+    "amount": "LKR 12,000,000",
+    "amountValue": 12000000,
+    "progress": 45,
+    "status": "Ongoing",
+    "createdAt": "2025-08-05",
+    "overview": "An agricultural project focused on expanding organic vegetable and spice cultivation across a 20-acre plot. The funds will be used for climate-smart irrigation systems and developing a direct-to-consumer e-commerce channel for premium produce.",
+    "projectProgress": [
+      "Total Funding Goal: LKR 12,000,000",
+      "Funds Raised: LKR 5,400,000 (45%)",
+      "Remaining Target: LKR 6,600,000",
+      "Completion Status: 45% Completed",
+      "Project Duration: 18 Months",
+      "Months Elapsed: 3"
+    ],
+    "investmentSummary": [
+      "10 acres cleared and prepared for cultivation",
+      "Drip irrigation system procurement completed (90%)",
+      "Seedlings for organic spices (cinnamon, pepper) planted",
+      "Initial feasibility study for the e-commerce platform underway"
+    ],
+    "investorInsights": {
+      "totalInvestors": 220,
+      "averageInvestment": "LKR 24,545",
+      "highestInvestment": "LKR 500,000",
+      "expectedROI": "15% per annum"
+    },
+    "documentsAvailable": [
+      { "name": "Soil Test Report", "url": "" },
+      { "name": "Agricultural Permit", "url": "" },
+      { "name": "3-Year Business Plan", "url": "" }
+    ],
+    "riskLevel": "Medium",
+    "category": "Agriculture & Food",
+    "location": "Matale, Central Province, Sri Lanka",
+    "expectedFinalCompletion": "Q1 2027",
+    "roi": "15%"
+  },
+  {
+    "id": 3,
+    "title": "Seaside Villa Resort Development",
+    "image": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=80",
+    "investors": 200,
+    "amount": "LKR 45,000,000",
+    "amountValue": 45000000,
+    "progress": 45,
+    "status": "Ongoing",
+    "createdAt": "2025-06-15",
+    "overview": "EcoStay Resort is a sustainable tourism project located in the heart of Ella, designed to blend Eco-friendly architecture with luxury hospitality. The project aims to create a modern resort experience powered by renewable energy and built with local materials.",
+    "projectProgress": [
+      "Total Funding Goal: LKR 25,000,000",
+      "Funds Raised: LKR 18,500,000 (74%)",
+      "Remaining Target: LKR 6,500,000",
+      "Completion Status: 45% Completed",
+      "Project Duration: 24 Months",
+      "Months Elapsed: 10"
+    ],
+    "investmentSummary": [
+      "30 Eco-lodges powered by solar energy",
+      "Organic farm-to-table restaurant concept",
+      "Rainwater harvesting and waste management systems",
+      "Partnerships with local travel agencies for tourist packages",
+      "Phase 1 construction 45% completed"
+    ],
+    "investorInsights": {
+      "totalInvestors": 132,
+      "averageInvestment": "LKR 140,000",
+      "highestInvestment": "LKR 2,000,000",
+      "expectedROI": "12% per annum"
+    },
+    "documentsAvailable": [
+      { "name": "Business Registration", "url": "" },
+      { "name": "Land Ownership Proof", "url": "" },
+      { "name": "Construction Plan", "url": "" },
+      { "name": "Feasibility Report", "url": "" }
+    ],
+    "riskLevel": "Medium",
+    "category": "Hospitality & Tourism",
+    "location": "Ella, Uva Province, Sri Lanka",
+    "expectedFinalCompletion": "Q2 2026",
+    "roi": "12%"
+  },
+  {
+    "id": 4,
+    "title": "Urban Tech Hub - Series A",
+    "image": "https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=1200&q=80",
+    "investors": 320,
+    "amount": "LKR 20,000,000",
+    "amountValue": 20000000,
+    "progress": 75,
+    "status": "Ongoing",
+    "createdAt": "2025-09-01",
+    "overview": "Investment to create a co-working and innovation center in Colombo, targeting the rapidly growing IT and BPO industries. Funds will cover tenant improvements, high-speed fiber infrastructure installation, and seed funding for two in-house startups.",
+    "projectProgress": [
+      "Total Funding Goal: LKR 20,000,000",
+      "Funds Raised: LKR 15,000,000 (75%)",
+      "Remaining Target: LKR 5,000,000",
+      "Completion Status: 75% Completed",
+      "Project Duration: 12 Months",
+      "Months Elapsed: 3"
+    ],
+    "investmentSummary": [
+      "Secured 25,000 sq. ft. commercial space in a prime area",
+      "Network infrastructure installation 95% complete",
+      "Pre-leasing commitment for 40% of the space achieved",
+      "Launch of the incubation program planned for next quarter"
+    ],
+    "investorInsights": {
+      "totalInvestors": 320,
+      "averageInvestment": "LKR 46,875",
+      "highestInvestment": "LKR 1,500,000",
+      "expectedROI": "18.5% per annum"
+    },
+    "documentsAvailable": [
+      { "name": "Lease Agreement", "url": "" },
+      { "name": "Infrastructure Layout", "url": "" },
+      { "name": "Pre-Lease Commitments", "url": "" },
+      { "name": "Financial Projections", "url": "" }
+    ],
+    "riskLevel": "Low",
+    "category": "Technology & Real Estate",
+    "location": "Colombo, Western Province, Sri Lanka",
+    "expectedFinalCompletion": "Q2 2026",
+    "roi": "18.5%"
+  },
+  {
+    "id": 5,
+    "title": "Organic Tea Plantation Expansion",
+    "image": "https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=1200&q=80",
+    "investors": 45,
+    "amount": "LKR 6,500,000",
+    "amountValue": 6500000,
+    "progress": 10,
+    "status": "Pending",
+    "createdAt": "2024-12-10",
+    "overview": "A project to convert 50 acres of existing tea estate into certified organic cultivation, targeting high-value export markets. The funding is required for natural fertilizer procurement, training, and obtaining international organic certifications.",
+    "projectProgress": [
+      "Total Funding Goal: LKR 6,500,000",
+      "Funds Raised: LKR 650,000 (10%)",
+      "Remaining Target: LKR 5,850,000",
+      "Completion Status: 10% Completed",
+      "Project Duration: 36 Months",
+      "Months Elapsed: 10"
+    ],
+    "investmentSummary": [
+      "Initial land survey and soil testing complete",
+      "Organic certification agency negotiation in progress",
+      "Worker training on organic methods commenced",
+      "5 acres of land designated for phase 1 conversion"
+    ],
+    "investorInsights": {
+      "totalInvestors": 45,
+      "averageInvestment": "LKR 14,444",
+      "highestInvestment": "LKR 100,000",
+      "expectedROI": "14% per annum"
+    },
+    "documentsAvailable": [
+      { "name": "Estate Ownership Documents", "url": "" },
+      { "name": "Organic Feasibility Study", "url": "" },
+      { "name": "Export Market Analysis", "url": "" }
+    ],
+    "riskLevel": "High",
+    "category": "Agriculture & Exports",
+    "location": "Nuwara Eliya, Central Province, Sri Lanka",
+    "expectedFinalCompletion": "Q4 2027",
+    "roi": "14%"
+  },
+  {
+    "id": 6,
+    "title": "Solar Energy Farm Phase 2",
+    "image": "https://images.unsplash.com/photo-1509391366360-2e959784a276?w=1200&q=80",
+    "investors": 180,
+    "amount": "LKR 30,000,000",
+    "amountValue": 30000000,
+    "progress": 55,
+    "status": "Ongoing",
+    "createdAt": "2025-07-20",
+    "overview": "Phase 2 expansion of a commercial solar farm project to add 1MW of clean energy capacity to the national grid. The funds are earmarked for purchasing and installing additional solar panels and inverter stations.",
+    "projectProgress": [
+      "Total Funding Goal: LKR 30,000,000",
+      "Funds Raised: LKR 16,500,000 (55%)",
+      "Remaining Target: LKR 13,500,000",
+      "Completion Status: 55% Completed",
+      "Project Duration: 15 Months",
+      "Months Elapsed: 4"
+    ],
+    "investmentSummary": [
+      "Land lease agreement for the additional 5 acres secured",
+      "Procurement of 60% of solar panels finalized",
+      "Grid connection approval secured from CEB (Ceylon Electricity Board)",
+      "Site preparation and foundation work is 80% complete"
+    ],
+    "investorInsights": {
+      "totalInvestors": 180,
+      "averageInvestment": "LKR 91,667",
+      "highestInvestment": "LKR 1,000,000",
+      "expectedROI": "16% per annum"
+    },
+    "documentsAvailable": [
+      { "name": "CEB Grid Approval", "url": "" },
+      { "name": "Environmental Impact Assessment (EIA)", "url": "" },
+      { "name": "Equipment Procurement Contracts", "url": "" }
+    ],
+    "riskLevel": "Medium",
+    "category": "Energy & Infrastructure",
+    "location": "Hambantota, Southern Province, Sri Lanka",
+    "expectedFinalCompletion": "Q1 2027",
+    "roi": "16%"
+  }
+]

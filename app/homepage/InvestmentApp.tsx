@@ -1,25 +1,39 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  View, 
-  Text, 
-  Image, 
-  ScrollView, 
-  TextInput, 
+import {
+  View,
+  Text,
+  Image,
+  ImageBackground,
+  ScrollView,
+  TextInput,
   TouchableOpacity,
   SafeAreaView,
-  StatusBar 
+  StatusBar
 } from 'react-native';
-import { Bell, Search, Wallet } from 'lucide-react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Bell, Search } from 'lucide-react-native';
+import Profile from '../../components/profile';
 import BottomNavigationBar from 'app/navigationBar/BottomNavigationBar';
 import ProfileScreen from 'app/profile/ProfileScreen';
 import HistoryScreen from 'app/history/HistoryScreen';
 import WalletScreen from 'app/wallet/WalletScreen';
-// import BottomNavigationBar from './BottomNavigationBar'; // Adjust path as needed
+import ProjectListingPage from './ProjectListingPage';
 
 export default function InvestmentApp() {
   const [activeTab, setActiveTab] = useState('All');
   const [currentPostIndex, setCurrentPostIndex] = useState(0);
-  const [bottomNavActiveTab, setBottomNavActiveTab] = useState('home');
+  const [bottomNavActiveTab, setBottomNavActiveTab] = useState<'home' | 'wallet' | 'history' | 'profile'>('home');
+  const [showCategories, setShowCategories] = useState(false);
+  const [currentScreen, setCurrentScreen] = useState<'home' | 'projectListing'>('home');
+
+  // When categories view is shown we want bottom nav presses to close it and navigate.
+  const handleSetBottomNavActiveTab = (tab: 'home' | 'wallet' | 'history' | 'profile') => {
+    setBottomNavActiveTab(tab);
+    // if the categories overlay/screen is open, close it when user taps nav
+    if (showCategories) setShowCategories(false);
+    // if we are viewing a pushed page (like ProjectListing), return to home when nav pressed
+    if (currentScreen !== 'home') setCurrentScreen('home');
+  };
 
   const featuredPosts = [
     {
@@ -77,12 +91,22 @@ export default function InvestmentApp() {
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentPostIndex((prevIndex) => (prevIndex + 1) % featuredPosts.length);
-    }, 4000); // Change post every 4 seconds
+    }, 4000);
 
     return () => clearInterval(interval);
   }, []);
 
   const currentPost = featuredPosts[currentPostIndex];
+
+  // Overlay colors for each featured post (left-to-right fade to transparent)
+  const overlayColors = [
+    'rgba(16,185,129,0.95)', // green
+    'rgba(250,204,21,0.9)',  // yellow
+    'rgba(96,165,250,0.9)',  // light blue
+    'rgba(210,180,140,0.9)', // light brown / tan
+    'rgba(6,182,212,0.9)'    // light cyan/blue
+  ];
+  const overlayColor = overlayColors[currentPostIndex % overlayColors.length];
 
   const categories = [
     {
@@ -107,247 +131,402 @@ export default function InvestmentApp() {
     }
   ];
 
-  const investments = [
+  const allCategories = [
     {
       id: 1,
-      image: 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=800&h=400&fit=crop'
+      title: 'Business & Startup',
+      projects: 8,
+      image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80',
     },
     {
       id: 2,
-      image: 'https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=800&h=400&fit=crop'
+      title: 'Real Estate Investment',
+      projects: 5,
+      image: 'https://images.unsplash.com/photo-1486406886936-63d696f4e3aa?w=800&q=80',
+    },
+    {
+      id: 3,
+      title: 'Agriculture',
+      projects: 9,
+      image: 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=800&q=80',
+    },
+    {
+      id: 4,
+      title: 'Creative & Product Development',
+      projects: 6,
+      image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80',
+    },
+    {
+      id: 5,
+      title: 'Community & Social Impact',
+      projects: 8,
+      image: 'https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=800&q=80',
+    },
+    {
+      id: 6,
+      title: 'Financial Products / Alternative Investment',
+      projects: 4,
+      image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80',
+    },
+    {
+      id: 7,
+      title: 'Specialty / Niche Investment',
+      projects: 8,
+      image: 'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=800&q=80',
+    }
+  ];
+
+  const investments = [
+    {
+      id: 1,
+      image: 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=800&h=400&fit=crop',
+      percentage: 38
+    },
+    {
+      id: 2,
+      image: 'https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=800&h=400&fit=crop',
+      percentage: 38
+    },
+    {
+      id: 3,
+      image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&h=400&fit=crop',
+      percentage: 38
+    },
+    {
+      id: 4,
+      image: 'https://images.unsplash.com/photo-1560493676-04071c5f467b?w=800&h=400&fit=crop',
+      percentage: 38
     }
   ];
 
   const tabs = ['All', 'Top Invest', 'Latest', 'Recommended', 'Nearby'];
 
-  // Render different screens based on bottom navigation
-  const renderScreenContent = () => {
-  switch (bottomNavActiveTab) {
-    case 'home':
-      return (
-        <ScrollView style={{ flex: 1 }}>
-          {/* Your existing home screen content */}
-          {/* Header */}
-          <View style={{ paddingHorizontal: 24, paddingTop: 16, paddingBottom: 16, backgroundColor: 'white' }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 }}>
-              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                <View style={{ width: 48, height: 48, marginRight: 12, backgroundColor: '#d1d5db', borderRadius: 24 }}>
-                  <Image
-                    source={{ uri: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop' }}
-                    style={{ width: 48, height: 48, borderRadius: 24 }}
-                  />
-                </View>
-                <View>
-                  <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#111827' }}>Supun Gimhan</Text>
-                  <Text style={{ fontSize: 14, color: '#6b7280' }}>Founder & chairman at Pixel Wave</Text>
-                </View>
-              </View>
-              <TouchableOpacity style={{ alignItems: 'center', justifyContent: 'center', width: 40, height: 40 }}>
-                <Bell size={24} color="#000" />
-              </TouchableOpacity>
-            </View>
+  const handleSeeAllCategories = () => {
+    setShowCategories(true);
+  };
 
-            {/* Search Bar */}
-            <View style={{ marginBottom: 12 }}>
-              <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-                <View style={{ flexDirection: 'row', alignItems: 'center', flex: 3, paddingVertical: 12, backgroundColor: '#f3f4f6', borderRadius: 32, marginRight: 10 }}>
-                  <TextInput
-                    placeholder="Search Category"
-                    placeholderTextColor="#9CA3AF"
-                    style={{ flex: 1, fontSize: 16, color: '#111827', paddingHorizontal: 16 }}
-                  />
-                  <Search size={20} color="#6B7280" style={{ marginRight: 16 }} />
-                </View>
-                <TouchableOpacity style={{ flex: 1, backgroundColor: '#2563eb', paddingHorizontal: 12, paddingVertical: 12, borderRadius: 50, alignItems: 'center' }}>
-                  <Text style={{ color: 'white', fontWeight: '600', fontSize: 16 }}>Search</Text>
-                </TouchableOpacity>
-              </View>
-            </View>
+  // Categories Screen Component
+  const CategoriesScreen = () => {
+    return (
+      <View style={{ flex: 1, backgroundColor: 'white' }}>
+        {/* Header */}
+        <View style={{ paddingHorizontal: 24, paddingTop: 16, paddingBottom: 16, backgroundColor: 'white', borderBottomWidth: 1, borderBottomColor: '#e5e7eb' }}>
+          <View style={{ marginBottom: 24 }}>
+            <Profile onBellPress={() => {}} />
           </View>
 
-          {/* Featured Investment Card with Auto-Carousel */}
-          <View style={{ paddingHorizontal: 24, marginTop: 16 }}>
-            <View style={{ overflow: 'hidden', borderRadius: 24, backgroundColor: '#22c55e' }}>
-              <View style={{ padding: 24, backgroundColor: currentPost.bgColor }}>
-                <Text style={{ marginBottom: 8, fontSize: 24, fontWeight: 'bold', color: 'white' }}>{currentPost.title}</Text>
-                <Text style={{ marginBottom: 24, fontSize: 14, color: 'white', opacity: 0.9 }}>
-                  {currentPost.description}
-                </Text>
-                
-                <View>
-                  <Text style={{ fontSize: 18, fontWeight: 'bold', color: 'white' }}>{currentPost.amount}</Text>
-                  <Text style={{ fontSize: 14, color: 'white', opacity: 0.9 }}>{currentPost.duration}</Text>
-                  <Text style={{ fontSize: 14, color: 'white', opacity: 0.9 }}>{currentPost.location}</Text>
-                </View>
+          {/* Search Bar */}
+          <View style={{ marginBottom: 12 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', flex: 3, paddingVertical: 8, backgroundColor: '#f3f4f6', borderRadius: 32, marginRight: 10 }}>
+                <TextInput
+                  placeholder=""
+                  placeholderTextColor="#9CA3AF"
+                  style={{ flex: 1, fontSize: 16, color: '#111827', paddingHorizontal: 16 }}
+                />
+                <Search size={20} color="#6B7280" style={{ marginRight: 16 }} />
+              </View>
+              <TouchableOpacity style={{ flex: 1, backgroundColor: '#2563eb', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 50, alignItems: 'center', justifyContent: 'center' }}>
+                <Text style={{ color: 'white', fontWeight: '600', fontSize: 16 }}>Search</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
 
+        {/* Categories List */}
+        <ScrollView style={{ flex: 1, backgroundColor: '#f9fafb' }}>
+          <View style={{ padding: 16 }}>
+            {allCategories.map((category) => (
+              <TouchableOpacity
+                key={category.id}
+                style={{
+                  marginBottom: 16,
+                  borderRadius: 20,
+                  overflow: 'hidden',
+                  height: 130,
+                }}
+              >
                 <Image
-                  source={{ uri: currentPost.image }}
-                  style={{ position: 'absolute', top: 0, right: 0, width: 192, height: '100%', opacity: 0.3 }}
+                  source={{ uri: category.image }}
+                  style={{ width: '100%', height: '100%', position: 'absolute' }}
                   resizeMode="cover"
                 />
-              </View>
-            </View>
-            
-            {/* Carousel Indicators */}
-            <View style={{ flexDirection: 'row', justifyContent: 'center', marginTop: 12 }}>
-              {featuredPosts.map((_, index) => (
-                <TouchableOpacity
-                  key={index}
-                  onPress={() => setCurrentPostIndex(index)}
-                  style={{
-                    width: currentPostIndex === index ? 24 : 8,
-                    height: 8,
-                    borderRadius: 4,
-                    backgroundColor: currentPostIndex === index ? '#2563eb' : '#d1d5db',
-                    marginHorizontal: 4
-                  }}
-                />
-              ))}
-            </View>
-          </View>
-
-          {/* Categories Section */}
-          <View style={{ paddingHorizontal: 24, marginTop: 32 }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
-              <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#111827' }}>Categories</Text>
-              <TouchableOpacity style={{ flexDirection: 'row', alignItems: 'center' }}>
-                <Text style={{ marginRight: 4, fontWeight: '600', color: '#2563eb' }}>See All</Text>
-                <Text style={{ color: '#2563eb' }}>→</Text>
-              </TouchableOpacity>
-            </View>
-
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -24, paddingHorizontal: 24 }}>
-              {categories.map((category) => (
-                <TouchableOpacity
-                  key={category.id}
-                  style={{ marginRight: 16, overflow: 'hidden', borderRadius: 16, width: 130 }}
-                >
-                  <Image
-                    source={{ uri: category.image }}
-                    style={{ width: '100%', height: 128 }}
-                    resizeMode="cover"
-                  />
-                  <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.2)' }} />
-                  <Text style={{ position: 'absolute', fontSize: 14, fontWeight: 'bold', color: 'white', bottom: 12, left: 12 }}>
+                <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.4)', padding: 20, justifyContent: 'flex-end' }}>
+                  <Text style={{ fontSize: 20, fontWeight: 'bold', color: 'white', marginBottom: 4 }}>
                     {category.title}
                   </Text>
-                </TouchableOpacity>
-              ))}
-            </ScrollView>
-          </View>
-
-          {/* For You Section */}
-          <View style={{ paddingHorizontal: 24, paddingBottom: 24, marginTop: 32 }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
-              <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#111827' }}>For You</Text>
-              <TouchableOpacity style={{ flexDirection: 'row', alignItems: 'center' }}>
-                <Text style={{ marginRight: 4, fontWeight: '600', color: '#2563eb' }}>See All</Text>
-                <Text style={{ color: '#2563eb' }}>→</Text>
-              </TouchableOpacity>
-            </View>
-
-            {/* Tabs */}
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 24, marginHorizontal: -4 }}>
-              {tabs.map((tab) => (
-                <TouchableOpacity
-                  key={tab}
-                  onPress={() => setActiveTab(tab)}
-                  style={{
-                    paddingHorizontal: 24,
-                    paddingVertical: 8,
-                    borderRadius: 9999,
-                    marginRight: 12,
-                    backgroundColor: activeTab === tab ? '#2563eb' : 'white',
-                    borderWidth: activeTab === tab ? 0 : 1,
-                    borderColor: '#e5e7eb'
-                  }}
-                >
-                  <Text style={{
-                    fontWeight: '600',
-                    color: activeTab === tab ? 'white' : '#374151'
-                  }}>
-                    {tab}
+                  <Text style={{ fontSize: 14, color: 'white', opacity: 0.9 }}>
+                    {category.projects} Projects
                   </Text>
-                </TouchableOpacity>
-              ))}
-            </ScrollView>
-
-            {/* Investment Cards */}
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' }}>
-              {investments.map((investment) => (
-                <TouchableOpacity
-                  key={investment.id}
-                  style={{ 
-                    overflow: 'hidden', 
-                    backgroundColor: 'white', 
-                    borderRadius: 24, 
-                    marginBottom: 16,
-                    width: '48%',
-                    shadowColor: '#000',
-                    shadowOffset: { width: 0, height: 2 },
-                    shadowOpacity: 0.1,
-                    shadowRadius: 8,
-                    elevation: 3
-                  }}
-                >
-                  <Image
-                    source={{ uri: investment.image }}
-                    style={{ width: '100%', height: 140 }}
-                    resizeMode="cover"
-                  />
-                  <View style={{ padding: 12 }}>
-                    <Text style={{ 
-                      fontSize: 16, 
-                      fontWeight: 'bold', 
-                      color: '#111827',
-                      marginBottom: 8
-                    }}>
-                      Ramp raises $500 million at $22.5 billion ...
-                    </Text>
-                    <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                        <Text style={{ color: '#f59e0b', fontSize: 18, marginRight: 4 }}>★</Text>
-                        <Text style={{ fontSize: 14, fontWeight: '600', color: '#111827' }}>4.8</Text>
-                      </View>
-                      <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#111827' }}>
-                        LKR 8,000
-                      </Text>
-                    </View>
-                  </View>
-                </TouchableOpacity>
-              ))}
-            </View>
+                </View>
+              </TouchableOpacity>
+            ))}
           </View>
         </ScrollView>
-      );
-    
-    case 'wallet':
-      return <WalletScreen />;
+      </View>
+    );
+  };
 
-     case 'history':
-      return <HistoryScreen />;
-    
-    case 'profile':
-      return <ProfileScreen />;
-    
-    default:
-      return (
-        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-          <Text>Home Screen</Text>
-        </View>
-      );
-  }
-};
+  // Render different screens based on bottom navigation
+  const renderScreenContent = () => {
+    // Show Categories Screen
+    if (showCategories) {
+      return <CategoriesScreen />;
+    }
+    if (currentScreen === 'projectListing') {
+      return <ProjectListingPage onBack={() => setCurrentScreen('home')} />;
+    }
+
+
+    switch (bottomNavActiveTab) {
+      case 'home':
+        return (
+          <ScrollView style={{ flex: 1 }}>
+            {/* Header */}
+            <View style={{ paddingHorizontal: 24, paddingTop: 16, paddingBottom: 16, backgroundColor: 'white' }}>
+              <View style={{ marginBottom: 24 }}>
+                <Profile onBellPress={() => {}} />
+              </View>
+
+              {/* Search Bar */}
+              <View style={{ marginBottom: 12 }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', flex: 3, paddingVertical: 8, backgroundColor: '#f3f4f6', borderRadius: 32, marginRight: 10 }}>
+                      <TextInput
+                        placeholder=""
+                        placeholderTextColor="#9CA3AF"
+                        style={{ flex: 1, fontSize: 16, color: '#111827', paddingHorizontal: 16 }}
+                      />
+                    <Search size={20} color="#6B7280" style={{ marginRight: 16 }} />
+                  </View>
+                  <TouchableOpacity style={{ flex: 1, backgroundColor: '#2563eb', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 50, alignItems: 'center', justifyContent: 'center' }}>
+                    <Text style={{ color: 'white', fontWeight: '600', fontSize: 16 }}>Search</Text>
+                  </TouchableOpacity>
+                </View>
+              </View>
+            </View>
+
+            {/* Featured Investment Card with Auto-Carousel */}
+            <View style={{ paddingHorizontal: 24, marginTop: 8 }}>
+              <View style={{ overflow: 'hidden', borderRadius: 20, height: 160 }}>
+                <ImageBackground
+                  source={{ uri: currentPost.image }}
+                  style={{ width: '100%', height: '100%' }}
+                  resizeMode="cover"
+                >
+                  <LinearGradient
+                    // Fade the chosen color on the left to transparent on the right
+                    colors={[ overlayColor, 'transparent' ]}
+                    start={{ x: 0, y: 0 }}
+                    end={{ x: 1, y: 0 }}
+                    style={{ flex: 1 }}
+                  >
+                    <View style={{ padding: 16, height: '100%', justifyContent: 'space-between' }}>
+                      <View>
+                        <Text style={{ fontSize: 18, fontWeight: 'bold', color: 'white', marginBottom: 4 }}>{currentPost.title}</Text>
+                        <Text style={{ fontSize: 11, color: 'white', opacity: 0.95, lineHeight: 16, marginBottom: 16 }} numberOfLines={2}>
+                          {currentPost.description}
+                        </Text>
+                      </View>
+
+                      <View style={{ gap: 2 }}>
+                        <Text style={{ fontSize: 11, color: 'white', opacity: 0.95, fontWeight: '500' }}>{currentPost.amount}</Text>
+                        <Text style={{ fontSize: 11, color: 'white', opacity: 0.9 }}>{currentPost.duration}</Text>
+                        <Text style={{ fontSize: 11, color: 'white', opacity: 0.9 }}>{currentPost.location}</Text>
+                      </View>
+                    </View>
+                  </LinearGradient>
+                </ImageBackground>
+              </View>
+
+              {/* Carousel Indicators */}
+              <View style={{ flexDirection: 'row', justifyContent: 'center', marginTop: 10, marginBottom: 16 }}>
+                {featuredPosts.map((_, index) => (
+                  <TouchableOpacity
+                    key={index}
+                    onPress={() => setCurrentPostIndex(index)}
+                    style={{
+                      width: currentPostIndex === index ? 20 : 6,
+                      height: 6,
+                      borderRadius: 3,
+                      backgroundColor: currentPostIndex === index ? '#2563eb' : '#d1d5db',
+                      marginHorizontal: 3
+                    }}
+                  />
+                ))}
+              </View>
+            </View>
+
+            {/* Categories Section */}
+            <View style={{ paddingHorizontal: 24, marginTop: 16 }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
+                <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#111827' }}>Categories</Text>
+                <TouchableOpacity 
+                  style={{ flexDirection: 'row', alignItems: 'center' }}
+                  onPress={handleSeeAllCategories}
+                >
+                  <Text style={{ marginRight: 4, fontWeight: '600', color: '#2563eb' }}>See All</Text>
+                  <Text style={{ color: '#2563eb' }}>→</Text>
+                </TouchableOpacity>
+              </View>
+
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -24, paddingHorizontal: 24 }} contentContainerStyle={{ paddingRight: 24 }}>
+                {categories.map((category) => (
+                  <TouchableOpacity
+                    key={category.id}
+                    style={{ marginRight: 16, width: 100 }}
+                  >
+                    <View style={{ overflow: 'hidden', borderRadius: 16, marginBottom: 8 }}>
+                      <Image
+                        source={{ uri: category.image }}
+                        style={{ width: 100, height: 100 }}
+                        resizeMode="cover"
+                      />
+                    </View>
+                    <Text style={{ fontSize: 12, fontWeight: '600', color: '#111827', textAlign: 'center', lineHeight: 16 }}>
+                      {category.title.replace('\n', ' ')}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </ScrollView>
+            </View>
+
+            {/* For You Section */}
+            <View style={{ paddingHorizontal: 24, paddingBottom: 24, marginTop: 32 }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
+                <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#111827' }}>For You</Text>
+            <TouchableOpacity 
+              style={{ flexDirection: 'row', alignItems: 'center' }}
+              onPress={() => setCurrentScreen('projectListing')}
+            >
+            <Text style={{ marginRight: 4, fontWeight: '600', color: '#2563eb' }}>See All</Text>
+            <Text style={{ color: '#2563eb' }}>→</Text>
+            </TouchableOpacity>
+              </View>
+
+              {/* Tabs */}
+              <View style={{ flexDirection: 'row', marginBottom: 24, gap: 6, justifyContent: 'space-between' }}>
+                {tabs.map((tab) => (
+                  <TouchableOpacity
+                    key={tab}
+                    onPress={() => setActiveTab(tab)}
+                    style={{
+                      paddingHorizontal: 10,
+                      paddingVertical: 6,
+                      borderRadius: 9999,
+                      backgroundColor: activeTab === tab ? '#112486' : 'white',
+                      borderWidth: activeTab === tab ? 0 : 1,
+                      borderColor: '#e5e7eb'
+                    }}
+                  >
+                    <Text style={{
+                      fontSize: 11,
+                      fontWeight: '600',
+                      color: activeTab === tab ? 'white' : '#374151'
+                    }}>
+                      {tab}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+
+              {/* Investment Cards */}
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' }}>
+                {investments.map((investment) => (
+                  <TouchableOpacity
+                    key={investment.id}
+                    style={{ 
+                      overflow: 'hidden', 
+                      backgroundColor: 'white', 
+                      borderRadius: 16, 
+                      marginBottom: 16,
+                      width: '48%',
+                      shadowColor: '#000',
+                      shadowOffset: { width: 0, height: 2 },
+                      shadowOpacity: 0.1,
+                      shadowRadius: 8,
+                      elevation: 3
+                    }}
+                  >
+                    <View style={{ position: 'relative' }}>
+                      <Image
+                        source={{ uri: investment.image }}
+                        style={{ width: '100%', height: 115, borderRadius: 16 }}
+                        resizeMode="cover"
+                      />
+                      {/* Percentage Badge */}
+                      <View style={{
+                        position: 'absolute',
+                        top: 0,
+                        right: 0,
+                        backgroundColor: '#112486',
+                        paddingHorizontal: 6,
+                        paddingVertical: 3,
+                        borderTopRightRadius: 16,
+                        borderBottomLeftRadius: 8
+                      }}>
+                        <Text style={{ color: 'white', fontSize: 9, fontWeight: 'bold' }}>
+                          {investment.percentage}%
+                        </Text>
+                      </View>
+                    </View>
+                    <View style={{ padding: 6 }}>
+                      <Text 
+                        style={{ 
+                          fontSize: 9, 
+                          fontWeight: '600', 
+                          color: '#111827',
+                          marginBottom: 3,
+                          lineHeight: 12
+                        }}
+                        numberOfLines={2}
+                      >
+                        Ramp raises $500 million at $22.5 billion ...
+                      </Text>
+                      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                          <Text style={{ color: '#f59e0b', fontSize: 10, marginRight: 2 }}>★</Text>
+                          <Text style={{ fontSize: 8, fontWeight: '600', color: '#111827' }}>4.8</Text>
+                        </View>
+                        <Text style={{ fontSize: 8, fontWeight: 'bold', color: '#111827' }}>
+                          LKR 8,000,000
+                        </Text>
+                      </View>
+                    </View>
+                  </TouchableOpacity>
+                ))}
+              </View>
+            </View>
+          </ScrollView>
+        );
+
+      case 'wallet':
+        return <WalletScreen />;
+
+      case 'history':
+        return <HistoryScreen />;
+
+      case 'profile':
+        return <ProfileScreen />;
+
+      default:
+        return (
+          <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+            <Text>Home Screen</Text>
+          </View>
+        );
+    }
+  };
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: '#f9fafb' }}>
       <StatusBar barStyle="dark-content" />
-      
+
       {/* Main Content */}
       {renderScreenContent()}
-      
+
       {/* Bottom Navigation Bar */}
-      <BottomNavigationBar activeTab={bottomNavActiveTab} setActiveTab={setBottomNavActiveTab} />
+      <BottomNavigationBar activeTab={bottomNavActiveTab} setActiveTab={handleSetBottomNavActiveTab} />
     </SafeAreaView>
   );
 }

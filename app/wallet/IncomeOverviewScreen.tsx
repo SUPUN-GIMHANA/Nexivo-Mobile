@@ -1,14 +1,7 @@
 import React from 'react';
-import { 
-  View, 
-  Text, 
-  ScrollView, 
-  TouchableOpacity,
-  SafeAreaView,
-  Dimensions,
-  Animated
-} from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, SafeAreaView, Dimensions, Animated } from 'react-native';
 import { ArrowLeft, ChevronRight, ChevronLeft, ChevronDown } from 'lucide-react-native';
+import { useRouter } from 'expo-router';
 
 const { width: screenWidth } = Dimensions.get('window');
 
@@ -20,7 +13,8 @@ interface IncomeItem {
   date: string;
 }
 
-export default function IncomeOverviewScreen({ onBack }: { onBack: () => void }) {
+export default function IncomeOverviewScreen({ onBack, onNavigateToSources }: { onBack: () => void; onNavigateToSources: () => void }) {
+  const router = useRouter();
   const [activeCardIndex, setActiveCardIndex] = React.useState(0);
   const [selectedYear, setSelectedYear] = React.useState('2025');
   const scrollX = React.useRef(new Animated.Value(0)).current;
@@ -215,210 +209,209 @@ export default function IncomeOverviewScreen({ onBack }: { onBack: () => void })
             snapToInterval={screenWidth - 48}
             contentContainerStyle={{ paddingHorizontal: 24 }}
           >
-        <View style={{ width: screenWidth - 48, marginRight: 16 }}>
-        <View style={{
-            background: 'linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%)',
-            backgroundColor: '#1e3a8a',
-            borderRadius: 24,
-            padding: 24,
-            shadowColor: '#000',
-            shadowOffset: { width: 0, height: 4 },
-            shadowOpacity: 0.15,
-            shadowRadius: 12,
-            elevation: 5,
-            overflow: 'hidden',
-            alignItems: 'center',
-            justifyContent: 'center',
-            minHeight: 200
-        }}>
-            {/* Decorative circles */}
-            <View style={{
-            position: 'absolute',
-            top: -40,
-            right: -40,
-            width: 120,
-            height: 120,
-            borderRadius: 60,
-            backgroundColor: 'rgba(255, 255, 255, 0.1)'
-            }} />
-            <View style={{
-            position: 'absolute',
-            bottom: -30,
-            left: -30,
-            width: 100,
-            height: 100,
-            borderRadius: 50,
-            backgroundColor: 'rgba(255, 255, 255, 0.08)'
-            }} />
-
-            {/* Icon */}
-            <View style={{
-            width: 56,
-            height: 56,
-            borderRadius: 28,
-            backgroundColor: 'rgba(255, 255, 255, 0.2)',
-            justifyContent: 'center',
-            alignItems: 'center',
-            marginBottom: 16
-            }}>
-            <View style={{
-                width: 40,
-                height: 40,
-                borderRadius: 20,
-                backgroundColor: 'rgba(255, 255, 255, 0.9)',
+            {/* Total Income Card */}
+            <View style={{ width: screenWidth - 48, marginRight: 16 }}>
+              <View style={{
+                backgroundColor: '#1e3a8a',
+                borderRadius: 24,
+                padding: 24,
+                shadowColor: '#000',
+                shadowOffset: { width: 0, height: 4 },
+                shadowOpacity: 0.15,
+                shadowRadius: 12,
+                elevation: 5,
+                overflow: 'hidden',
+                alignItems: 'center',
                 justifyContent: 'center',
-                alignItems: 'center'
-            }}>
-                <Text style={{ fontSize: 24, color: '#1e3a8a' }}>💰</Text>
-            </View>
+                minHeight: 200
+              }}>
+                {/* Decorative circles */}
+                <View style={{
+                  position: 'absolute',
+                  top: -40,
+                  right: -40,
+                  width: 120,
+                  height: 120,
+                  borderRadius: 60,
+                  backgroundColor: 'rgba(255, 255, 255, 0.1)'
+                }} />
+                <View style={{
+                  position: 'absolute',
+                  bottom: -30,
+                  left: -30,
+                  width: 100,
+                  height: 100,
+                  borderRadius: 50,
+                  backgroundColor: 'rgba(255, 255, 255, 0.08)'
+                }} />
+
+                {/* Icon */}
+                <View style={{
+                  width: 56,
+                  height: 56,
+                  borderRadius: 28,
+                  backgroundColor: 'rgba(255, 255, 255, 0.2)',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  marginBottom: 16
+                }}>
+                  <View style={{
+                    width: 40,
+                    height: 40,
+                    borderRadius: 20,
+                    backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                    justifyContent: 'center',
+                    alignItems: 'center'
+                  }}>
+                    <Text style={{ fontSize: 24, color: '#1e3a8a' }}>💰</Text>
+                  </View>
+                </View>
+
+                <Text style={{ 
+                  fontSize: 16, 
+                  color: 'rgba(255, 255, 255, 0.8)',
+                  marginBottom: 8,
+                  fontWeight: '500',
+                  textAlign: 'center'
+                }}>
+                  Total Income
+                </Text>
+                
+                {/* Amount with small LKR */}
+                <View style={{ 
+                  flexDirection: 'row', 
+                  alignItems: 'baseline',
+                  marginBottom: 4
+                }}>
+                  <Text style={{ 
+                    fontSize: 36, 
+                    fontWeight: 'bold', 
+                    color: '#ffffff',
+                    textAlign: 'center'
+                  }}>
+                    415,708.20
+                  </Text>
+                  <Text style={{ 
+                    fontSize: 16, 
+                    color: 'rgba(255, 255, 255, 0.7)',
+                    marginLeft: 4,
+                    fontWeight: '500'
+                  }}>
+                    LKR
+                  </Text>
+                </View>
+                
+                <Text style={{ 
+                  fontSize: 14, 
+                  color: 'rgba(255, 255, 255, 0.7)',
+                  textAlign: 'center'
+                }}>
+                  2025
+                </Text>
+              </View>
             </View>
 
-            <Text style={{ 
-            fontSize: 16, 
-            color: 'rgba(255, 255, 255, 0.8)',
-            marginBottom: 8,
-            fontWeight: '500',
-            textAlign: 'center'
-            }}>
-            Total Income
-            </Text>
-            
-            {/* Amount with small LKR */}
-            <View style={{ 
-            flexDirection: 'row', 
-            alignItems: 'baseline',
-            marginBottom: 4
-            }}>
-            <Text style={{ 
-                fontSize: 36, 
-                fontWeight: 'bold', 
-                color: '#ffffff',
-                textAlign: 'center'
-            }}>
-                415,708.20
-            </Text>
-            <Text style={{ 
-                fontSize: 16, 
-                color: 'rgba(255, 255, 255, 0.7)',
-                marginLeft: 4,
-                fontWeight: '500'
-            }}>
-                LKR
-            </Text>
-            </View>
-            
-            <Text style={{ 
-            fontSize: 14, 
-            color: 'rgba(255, 255, 255, 0.7)',
-            textAlign: 'center'
-            }}>
-            2025
-            </Text>
-        </View>
-        </View>
-
-        {/* Monthly Income Card */}
-        <View style={{ width: screenWidth - 48 }}>
-        <View style={{
-            background: 'linear-gradient(135deg, #991b1b 0%, #dc2626 100%)',
-            backgroundColor: '#991b1b',
-            borderRadius: 24,
-            padding: 24,
-            shadowColor: '#000',
-            shadowOffset: { width: 0, height: 4 },
-            shadowOpacity: 0.15,
-            shadowRadius: 12,
-            elevation: 5,
-            overflow: 'hidden',
-            alignItems: 'center',
-            justifyContent: 'center',
-            minHeight: 200
-        }}>
-            {/* Decorative circles */}
-            <View style={{
-            position: 'absolute',
-            top: -40,
-            right: -40,
-            width: 120,
-            height: 120,
-            borderRadius: 60,
-            backgroundColor: 'rgba(255, 255, 255, 0.1)'
-            }} />
-            <View style={{
-            position: 'absolute',
-            bottom: -30,
-            left: -30,
-            width: 100,
-            height: 100,
-            borderRadius: 50,
-            backgroundColor: 'rgba(255, 255, 255, 0.08)'
-            }} />
-
-            {/* Icon */}
-            <View style={{
-            width: 56,
-            height: 56,
-            borderRadius: 28,
-            backgroundColor: 'rgba(255, 255, 255, 0.2)',
-            justifyContent: 'center',
-            alignItems: 'center',
-            marginBottom: 16
-            }}>
-            <View style={{
-                width: 40,
-                height: 40,
-                borderRadius: 20,
-                backgroundColor: 'rgba(255, 255, 255, 0.9)',
+            {/* Monthly Income Card */}
+            <View style={{ width: screenWidth - 48 }}>
+              <View style={{
+                backgroundColor: '#991b1b',
+                borderRadius: 24,
+                padding: 24,
+                shadowColor: '#000',
+                shadowOffset: { width: 0, height: 4 },
+                shadowOpacity: 0.15,
+                shadowRadius: 12,
+                elevation: 5,
+                overflow: 'hidden',
+                alignItems: 'center',
                 justifyContent: 'center',
-                alignItems: 'center'
-            }}>
-                <Text style={{ fontSize: 24, color: '#991b1b' }}>📅</Text>
-            </View>
-            </View>
+                minHeight: 200
+              }}>
+                {/* Decorative circles */}
+                <View style={{
+                  position: 'absolute',
+                  top: -40,
+                  right: -40,
+                  width: 120,
+                  height: 120,
+                  borderRadius: 60,
+                  backgroundColor: 'rgba(255, 255, 255, 0.1)'
+                }} />
+                <View style={{
+                  position: 'absolute',
+                  bottom: -30,
+                  left: -30,
+                  width: 100,
+                  height: 100,
+                  borderRadius: 50,
+                  backgroundColor: 'rgba(255, 255, 255, 0.08)'
+                }} />
 
-            <Text style={{ 
-            fontSize: 16, 
-            color: 'rgba(255, 255, 255, 0.8)',
-            marginBottom: 8,
-            fontWeight: '500',
-            textAlign: 'center'
-            }}>
-            Monthly Income
-            </Text>
-            
-            {/* Amount with small LKR */}
-            <View style={{ 
-            flexDirection: 'row', 
-            alignItems: 'baseline',
-            marginBottom: 4
-            }}>
-            <Text style={{ 
-                fontSize: 36, 
-                fontWeight: 'bold', 
-                color: '#ffffff',
-                textAlign: 'center'
-            }}>
-                3,708.20
-            </Text>
-            <Text style={{ 
-                fontSize: 16, 
-                color: 'rgba(255, 255, 255, 0.7)',
-                marginLeft: 4,
-                fontWeight: '500'
-            }}>
-                LKR
-            </Text>
+                {/* Icon */}
+                <View style={{
+                  width: 56,
+                  height: 56,
+                  borderRadius: 28,
+                  backgroundColor: 'rgba(255, 255, 255, 0.2)',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  marginBottom: 16
+                }}>
+                  <View style={{
+                    width: 40,
+                    height: 40,
+                    borderRadius: 20,
+                    backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                    justifyContent: 'center',
+                    alignItems: 'center'
+                  }}>
+                    <Text style={{ fontSize: 24, color: '#991b1b' }}>📅</Text>
+                  </View>
+                </View>
+
+                <Text style={{ 
+                  fontSize: 16, 
+                  color: 'rgba(255, 255, 255, 0.8)',
+                  marginBottom: 8,
+                  fontWeight: '500',
+                  textAlign: 'center'
+                }}>
+                  Monthly Income
+                </Text>
+                
+                {/* Amount with small LKR */}
+                <View style={{ 
+                  flexDirection: 'row', 
+                  alignItems: 'baseline',
+                  marginBottom: 4
+                }}>
+                  <Text style={{ 
+                    fontSize: 36, 
+                    fontWeight: 'bold', 
+                    color: '#ffffff',
+                    textAlign: 'center'
+                  }}>
+                    3,708.20
+                  </Text>
+                  <Text style={{ 
+                    fontSize: 16, 
+                    color: 'rgba(255, 255, 255, 0.7)',
+                    marginLeft: 4,
+                    fontWeight: '500'
+                  }}>
+                    LKR
+                  </Text>
+                </View>
+                
+                <Text style={{ 
+                  fontSize: 14, 
+                  color: 'rgba(255, 255, 255, 0.7)',
+                  textAlign: 'center'
+                }}>
+                  2025
+                </Text>
+              </View>
             </View>
-            
-            <Text style={{ 
-            fontSize: 14, 
-            color: 'rgba(255, 255, 255, 0.7)',
-            textAlign: 'center'
-            }}>
-            2025
-            </Text>
-        </View>
-</View>
           </ScrollView>
 
           {/* Pagination Dots */}
@@ -571,7 +564,10 @@ export default function IncomeOverviewScreen({ onBack }: { onBack: () => void })
           }}>
             Income Sources
           </Text>
-          <TouchableOpacity style={{ flexDirection: 'row', alignItems: 'center' }}>
+          <TouchableOpacity 
+            style={{ flexDirection: 'row', alignItems: 'center' }}
+            onPress={onNavigateToSources}
+          >
             <Text style={{ 
               fontSize: 14, 
               fontWeight: '600', 
@@ -601,8 +597,9 @@ export default function IncomeOverviewScreen({ onBack }: { onBack: () => void })
 
               {/* Income Items */}
               {items.map((item) => (
-                <View
+                <TouchableOpacity
                   key={item.id}
+                  onPress={() => router.push('/wallet/InvestmentReturnPage' as any)}
                   style={{
                     backgroundColor: 'white',
                     borderRadius: 16,
@@ -641,7 +638,7 @@ export default function IncomeOverviewScreen({ onBack }: { onBack: () => void })
                   }}>
                     {item.amount}
                   </Text>
-                </View>
+                </TouchableOpacity>
               ))}
             </View>
           ))}

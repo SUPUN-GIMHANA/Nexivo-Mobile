@@ -1,17 +1,30 @@
+// WalletScreen.tsx
 import React, { useState } from 'react';
-import { 
-  View, 
-  Text, 
-  Image, 
+import {
+  View,
+  Text,
+  Image,
   ScrollView,
   TouchableOpacity,
   SafeAreaView
 } from 'react-native';
-import { Bell, ArrowUp, ArrowDown, TrendingUp, TrendingDown } from 'lucide-react-native';
+import Profile from '../../components/profile';
+import {
+  Bell,
+  ArrowUp,
+  ArrowDown,
+  HandCoins,
+  Wallet,
+  Coins,
+  BarChart3
+} from 'lucide-react-native';
+
 import TopUpScreen from './TopUpScreen';
 import WithdrawScreen from './WithdrawScreen';
 import IncomeOverviewScreen from './IncomeOverviewScreen';
+import IncomeSourcesScreen from './IncomeSourcesScreen';
 import LostProfitScreen from './LostProfitScreen';
+import LostProfitsPage from './LostProfitsPage';
 import TransactionHistoryScreen from './TransactionHistoryScreen';
 
 interface Transaction {
@@ -19,7 +32,7 @@ interface Transaction {
   name: string;
   type: 'Top up' | 'Withdraw' | 'Invest' | 'Income';
   amount: number;
-  icon: string;
+  icon?: string;
   isPositive: boolean;
 }
 
@@ -27,7 +40,9 @@ export default function WalletScreen() {
   const [showTopUp, setShowTopUp] = useState(false);
   const [showWithdraw, setShowWithdraw] = useState(false);
   const [showIncomeOverview, setShowIncomeOverview] = useState(false);
+  const [showIncomeSources, setShowIncomeSources] = useState(false);
   const [showLostProfit, setShowLostProfit] = useState(false);
+  const [showLostProfitsPage, setShowLostProfitsPage] = useState(false);
   const [showTransactionHistory, setShowTransactionHistory] = useState(false);
 
   const transactions: Transaction[] = [
@@ -35,32 +50,28 @@ export default function WalletScreen() {
       id: 1,
       name: 'Dulanjana Lakshan',
       type: 'Top up',
-      amount: 15000.00,
-      icon: '👤',
+      amount: 15000.0,
       isPositive: true
     },
     {
       id: 2,
       name: 'Dulanjana Lakshan',
       type: 'Withdraw',
-      amount: -200.00,
-      icon: '👤',
+      amount: -200.0,
       isPositive: false
     },
     {
       id: 3,
       name: 'Aggro Lanka (Pvt) Ltd',
       type: 'Invest',
-      amount: -350.00,
-      icon: '👤',
+      amount: -350.0,
       isPositive: false
     },
     {
       id: 4,
       name: 'Green Field',
       type: 'Income',
-      amount: 15000.00,
-      icon: '👤',
+      amount: 15000.0,
       isPositive: true
     }
   ];
@@ -68,57 +79,85 @@ export default function WalletScreen() {
   const todayTransactions = transactions.slice(0, 3);
   const yesterdayTransactions = transactions.slice(3);
 
-  // Show screens if active - ADD TransactionHistoryScreen HERE
+  // If a detail screen is active, render it
   if (showTopUp) {
-    return <TopUpScreen onBack={() => setShowTopUp(false)} />;
+    const TopUpComp: any = TopUpScreen;
+    return <TopUpComp onBack={() => setShowTopUp(false)} />;
   }
   if (showWithdraw) {
-    return <WithdrawScreen onBack={() => setShowWithdraw(false)} />;
+    const WithdrawComp: any = WithdrawScreen;
+    return (
+      <WithdrawComp
+        onBack={() => setShowWithdraw(false)}
+        onViewHistory={() => {
+          setShowWithdraw(false);
+          setShowTransactionHistory(true);
+        }}
+      />
+    );
   }
   if (showIncomeOverview) {
-    return <IncomeOverviewScreen onBack={() => setShowIncomeOverview(false)} />;
+    const IncomeOverviewComp: any = IncomeOverviewScreen;
+    return (
+      <IncomeOverviewComp
+        onBack={() => setShowIncomeOverview(false)}
+        onNavigateToSources={() => {
+          setShowIncomeOverview(false);
+          setShowIncomeSources(true);
+        }}
+      />
+    );
+  }
+  if (showIncomeSources) {
+    const IncomeSourcesComp: any = IncomeSourcesScreen;
+    return <IncomeSourcesComp onBack={() => setShowIncomeSources(false)} />;
   }
   if (showLostProfit) {
-    return <LostProfitScreen onBack={() => setShowLostProfit(false)} />;
+    const LostProfitComp: any = LostProfitScreen;
+    return (
+      <LostProfitComp
+        onBack={() => setShowLostProfit(false)}
+        onViewAll={() => {
+          // close the summary and open the full Lost Profits page
+          setShowLostProfit(false);
+          setShowLostProfitsPage(true);
+        }}
+      />
+    );
+  }
+  if (showLostProfitsPage) {
+    const LostProfitsComp: any = LostProfitsPage;
+    return <LostProfitsComp onBack={() => setShowLostProfitsPage(false)} />;
   }
   if (showTransactionHistory) {
-    return <TransactionHistoryScreen onBack={() => setShowTransactionHistory(false)} />;
+    const TransactionHistoryComp: any = TransactionHistoryScreen;
+    return <TransactionHistoryComp onBack={() => setShowTransactionHistory(false)} />;
   }
+
+  const iconSize = 26;
+  const iconStroke = 2;
+  const iconColor = '#2563eb';
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: '#f9fafb' }}>
       <ScrollView style={{ flex: 1 }}>
-        {/* Header */}
+        {/* Header (extracted to reusable Profile component) */}
         <View style={{ paddingHorizontal: 24, paddingTop: 16, paddingBottom: 16, backgroundColor: 'white' }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <View style={{ width: 48, height: 48, marginRight: 12, backgroundColor: '#d1d5db', borderRadius: 24 }}>
-                <Image
-                  source={{ uri: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop' }}
-                  style={{ width: 48, height: 48, borderRadius: 24 }}
-                />
-              </View>
-              <View>
-                <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#111827' }}>Supun Gimhana</Text>
-                <Text style={{ fontSize: 14, color: '#6b7280' }}>Founder & chairman at Pixel Wave</Text>
-              </View>
-            </View>
-            <TouchableOpacity style={{ alignItems: 'center', justifyContent: 'center', width: 40, height: 40 }}>
-              <Bell size={24} color="#000" />
-            </TouchableOpacity>
+          <View style={{ marginBottom: 0 }}>
+            <Profile onBellPress={() => {}} />
           </View>
         </View>
 
         {/* Balance Card */}
         <View style={{ paddingHorizontal: 24, marginTop: 24 }}>
           <View style={{
-            backgroundColor: '#1e3a8a',
+            backgroundColor: '#1e40af',
             borderRadius: 24,
             padding: 24,
             position: 'relative',
             overflow: 'hidden'
           }}>
-            {/* Decorative circles */}
+            {/* Decorative circles - subtle blue gradient overlays */}
             <View style={{
               position: 'absolute',
               top: -50,
@@ -126,19 +165,19 @@ export default function WalletScreen() {
               width: 200,
               height: 200,
               borderRadius: 100,
-              backgroundColor: 'rgba(59, 130, 246, 0.3)'
+              backgroundColor: 'rgba(96, 165, 250, 0.2)'
             }} />
             <View style={{
               position: 'absolute',
               bottom: -30,
               right: 20,
-              width: 100,
-              height: 100,
-              borderRadius: 50,
-              backgroundColor: 'rgba(59, 130, 246, 0.2)'
+              width: 150,
+              height: 150,
+              borderRadius: 75,
+              backgroundColor: 'rgba(147, 197, 253, 0.15)'
             }} />
 
-            <Text style={{ fontSize: 16, color: 'rgba(255, 255, 255, 0.8)', marginBottom: 8 }}>
+            <Text style={{ fontSize: 15, color: 'rgba(255, 255, 255, 0.85)', marginBottom: 8 }}>
               Current balance
             </Text>
             <Text style={{ fontSize: 36, fontWeight: 'bold', color: 'white', marginBottom: 24 }}>
@@ -147,150 +186,177 @@ export default function WalletScreen() {
 
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
               <View>
-                <Text style={{ fontSize: 14, color: 'rgba(255, 255, 255, 0.7)', marginBottom: 4 }}>
+                <Text style={{ fontSize: 13, color: 'rgba(255, 255, 255, 0.75)', marginBottom: 4 }}>
                   Account Number
                 </Text>
                 <Text style={{ fontSize: 14, color: 'white', fontWeight: '600' }}>
                   *******40SG45Z123145
                 </Text>
               </View>
+              {/* Updated Currency Badge - Transparent Frosted Glass Style */}
               <View style={{
-                backgroundColor: 'rgba(251, 191, 36, 0.9)',
+                backgroundColor: 'rgba(255, 255, 255, 0.18)',
                 paddingHorizontal: 16,
-                paddingVertical: 8,
+                paddingVertical: 9,
                 borderRadius: 20,
                 flexDirection: 'row',
-                alignItems: 'center'
+                alignItems: 'center',
+                borderWidth: 1,
+                borderColor: 'rgba(255, 255, 255, 0.3)',
+                shadowColor: '#000',
+                shadowOffset: { width: 0, height: 2 },
+                shadowOpacity: 0.1,
+                shadowRadius: 4,
+                elevation: 2
               }}>
-                <Text style={{ fontSize: 16, marginRight: 4 }}>🇱🇰</Text>
-                <Text style={{ color: 'white', fontWeight: 'bold', fontSize: 16 }}>LKR</Text>
+                <Text style={{ fontSize: 16, marginRight: 6 }}>🇱🇰</Text>
+                <Text style={{ color: 'white', fontWeight: '700', fontSize: 16, letterSpacing: 0.3 }}>LKR</Text>
               </View>
             </View>
           </View>
         </View>
 
         {/* Quick Actions */}
-        <View style={{ 
-          flexDirection: 'row', 
-          paddingHorizontal: 24, 
+        <View style={{
+          flexDirection: 'row',
+          paddingHorizontal: 24,
           marginTop: 24,
-          justifyContent: 'space-between'
+          gap: 10
         }}>
-          <TouchableOpacity 
+          {/* Top Up */}
+          <TouchableOpacity
             onPress={() => setShowTopUp(true)}
             style={{
               flex: 1,
               backgroundColor: 'white',
               borderRadius: 16,
-              padding: 16,
+              paddingTop: 12,
+              paddingBottom: 10,
+              paddingHorizontal: 4,
               alignItems: 'center',
-              marginRight: 8,
               shadowColor: '#000',
               shadowOffset: { width: 0, height: 2 },
               shadowOpacity: 0.05,
               shadowRadius: 4,
-              elevation: 2
+              elevation: 2,
+              height: 85
             }}
           >
             <View style={{
-              width: 48,
-              height: 48,
-              borderRadius: 24,
-              backgroundColor: '#3b82f6',
+              flex: 1,
               justifyContent: 'center',
-              alignItems: 'center',
-              marginBottom: 8
+              alignItems: 'center'
             }}>
-              <ArrowUp size={24} color="white" />
+              <Image 
+                source={require('../../assets/icons/Top Up.png')} 
+                resizeMode="contain"
+              />
             </View>
-            <Text style={{ fontSize: 14, fontWeight: '600', color: '#111827' }}>Top Up</Text>
+            <Text style={{ fontSize: 11, fontWeight: '600', color: '#112486', textAlign: 'center', marginTop: 4 }} numberOfLines={1}>
+              Top Up
+            </Text>
           </TouchableOpacity>
 
+          {/* Income */}
           <TouchableOpacity
-            onPress={() => setShowIncomeOverview(true)} 
+            onPress={() => setShowIncomeOverview(true)}
             style={{
-            flex: 1,
-            backgroundColor: 'white',
-            borderRadius: 16,
-            padding: 16,
-            alignItems: 'center',
-            marginHorizontal: 8,
-            shadowColor: '#000',
-            shadowOffset: { width: 0, height: 2 },
-            shadowOpacity: 0.05,
-            shadowRadius: 4,
-            elevation: 2
-          }}>
-            <View style={{
-              width: 48,
-              height: 48,
-              borderRadius: 24,
-              backgroundColor: '#3b82f6',
-              justifyContent: 'center',
+              flex: 1,
+              backgroundColor: 'white',
+              borderRadius: 16,
+              paddingTop: 12,
+              paddingBottom: 10,
+              paddingHorizontal: 4,
               alignItems: 'center',
-              marginBottom: 8
+              shadowColor: '#000',
+              shadowOffset: { width: 0, height: 2 },
+              shadowOpacity: 0.05,
+              shadowRadius: 4,
+              elevation: 2,
+              height: 85
+            }}
+          >
+            <View style={{
+              flex: 1,
+              justifyContent: 'center',
+              alignItems: 'center'
             }}>
-              <ArrowDown size={24} color="white" />
+              <Image 
+                source={require('../../assets/icons/Income.png')} 
+                resizeMode="contain"
+              />
             </View>
-            <Text style={{ fontSize: 14, fontWeight: '600', color: '#111827' }}>Income</Text>
+            <Text style={{ fontSize: 11, fontWeight: '600', color: '#112486', textAlign: 'center', marginTop: 4 }} numberOfLines={1}>
+              Income
+            </Text>
           </TouchableOpacity>
 
+          {/* Withdraw */}
           <TouchableOpacity
-          onPress={() => setShowWithdraw(true)}
-           style={{
-            flex: 1,
-            backgroundColor: 'white',
-            borderRadius: 16,
-            padding: 16,
-            alignItems: 'center',
-            marginHorizontal: 8,
-            shadowColor: '#000',
-            shadowOffset: { width: 0, height: 2 },
-            shadowOpacity: 0.05,
-            shadowRadius: 4,
-            elevation: 2
-          }}>
-            <View style={{
-              width: 48,
-              height: 48,
-              borderRadius: 24,
-              backgroundColor: '#3b82f6',
-              justifyContent: 'center',
+            onPress={() => setShowWithdraw(true)}
+            style={{
+              flex: 1,
+              backgroundColor: 'white',
+              borderRadius: 16,
+              paddingTop: 12,
+              paddingBottom: 10,
+              paddingHorizontal: 4,
               alignItems: 'center',
-              marginBottom: 8
+              shadowColor: '#000',
+              shadowOffset: { width: 0, height: 2 },
+              shadowOpacity: 0.05,
+              shadowRadius: 4,
+              elevation: 2,
+              height: 85
+            }}
+          >
+            <View style={{
+              flex: 1,
+              justifyContent: 'center',
+              alignItems: 'center'
             }}>
-              <TrendingDown size={24} color="white" />
+              <Image 
+                source={require('../../assets/icons/Withdraw.png')} 
+                resizeMode="contain"
+              />
             </View>
-            <Text style={{ fontSize: 14, fontWeight: '600', color: '#111827' }}>Withdraw</Text>
+            <Text style={{ fontSize: 11, fontWeight: '600', color: '#112486', textAlign: 'center', marginTop: 4 }} numberOfLines={1}>
+              Withdraw
+            </Text>
           </TouchableOpacity>
 
+          {/* Lost & Profit */}
           <TouchableOpacity
-          onPress={() => setShowLostProfit(true)}
-           style={{
-            flex: 1,
-            backgroundColor: 'white',
-            borderRadius: 16,
-            padding: 16,
-            alignItems: 'center',
-            marginLeft: 8,
-            shadowColor: '#000',
-            shadowOffset: { width: 0, height: 2 },
-            shadowOpacity: 0.05,
-            shadowRadius: 4,
-            elevation: 2
-          }}>
-            <View style={{
-              width: 48,
-              height: 48,
-              borderRadius: 24,
-              backgroundColor: '#3b82f6',
-              justifyContent: 'center',
+            onPress={() => setShowLostProfit(true)}
+            style={{
+              flex: 1,
+              backgroundColor: 'white',
+              borderRadius: 16,
+              paddingTop: 12,
+              paddingBottom: 10,
+              paddingHorizontal: 4,
               alignItems: 'center',
-              marginBottom: 8
+              shadowColor: '#000',
+              shadowOffset: { width: 0, height: 2 },
+              shadowOpacity: 0.05,
+              shadowRadius: 4,
+              elevation: 2,
+              height: 85
+            }}
+          >
+            <View style={{
+              flex: 1,
+              justifyContent: 'center',
+              alignItems: 'center'
             }}>
-              <TrendingUp size={24} color="white" />
+              <Image 
+                source={require('../../assets/icons/Lost & Profit.png')} 
+                resizeMode="contain"
+              />
             </View>
-            <Text style={{ fontSize: 14, fontWeight: '600', color: '#111827' }}>Lost & Profit</Text>
+            <Text style={{ fontSize: 11, fontWeight: '600', color: '#112486', textAlign: 'center', marginTop: 4 }} numberOfLines={1}>
+              Lost & Profit
+            </Text>
           </TouchableOpacity>
         </View>
 
@@ -331,15 +397,17 @@ export default function WalletScreen() {
                   width: 48,
                   height: 48,
                   borderRadius: 24,
-                  backgroundColor: transaction.isPositive ? '#dbeafe' : '#fee2e2',
+                  backgroundColor: transaction.isPositive ? '#dbeafe' : '#f3f4f6',
                   justifyContent: 'center',
                   alignItems: 'center',
-                  marginRight: 12
+                  marginRight: 12,
+                  borderWidth: 2,
+                  borderColor: transaction.isPositive ? '#2563eb' : '#9ca3af'
                 }}>
                   {transaction.isPositive ? (
-                    <ArrowUp size={24} color="#3b82f6" />
+                    <ArrowUp size={22} color="#2563eb" strokeWidth={iconStroke} />
                   ) : (
-                    <ArrowDown size={24} color="#ef4444" />
+                    <ArrowDown size={22} color="#6b7280" strokeWidth={iconStroke} />
                   )}
                 </View>
                 <View style={{ flex: 1 }}>
@@ -356,7 +424,7 @@ export default function WalletScreen() {
                 fontWeight: 'bold',
                 color: transaction.isPositive ? '#10b981' : '#ef4444'
               }}>
-                {transaction.isPositive ? '+' : ''}{transaction.amount < 0 ? '-' : ''}${Math.abs(transaction.amount).toFixed(2)}
+                {transaction.isPositive ? '+' : ''}{transaction.amount < 0 ? '-' : ''}LKR {Math.abs(transaction.amount).toFixed(2)}
               </Text>
             </View>
           ))}
@@ -389,15 +457,17 @@ export default function WalletScreen() {
                   width: 48,
                   height: 48,
                   borderRadius: 24,
-                  backgroundColor: transaction.isPositive ? '#dbeafe' : '#fee2e2',
+                  backgroundColor: transaction.isPositive ? '#dbeafe' : '#f3f4f6',
                   justifyContent: 'center',
                   alignItems: 'center',
-                  marginRight: 12
+                  marginRight: 12,
+                  borderWidth: 2,
+                  borderColor: transaction.isPositive ? '#2563eb' : '#9ca3af'
                 }}>
                   {transaction.isPositive ? (
-                    <ArrowUp size={24} color="#3b82f6" />
+                    <ArrowUp size={22} color="#2563eb" strokeWidth={iconStroke} />
                   ) : (
-                    <ArrowDown size={24} color="#ef4444" />
+                    <ArrowDown size={22} color="#6b7280" strokeWidth={iconStroke} />
                   )}
                 </View>
                 <View style={{ flex: 1 }}>
@@ -414,14 +484,13 @@ export default function WalletScreen() {
                 fontWeight: 'bold',
                 color: transaction.isPositive ? '#10b981' : '#ef4444'
               }}>
-                {transaction.isPositive ? '+' : ''}{transaction.amount < 0 ? '-' : ''}${Math.abs(transaction.amount).toFixed(2)}
+                {transaction.isPositive ? '+' : ''}{transaction.amount < 0 ? '-' : ''}LKR {Math.abs(transaction.amount).toFixed(2)}
               </Text>
             </View>
           ))}
         </View>
       </ScrollView>
-      
-      {/* Transaction History Screen - ADD THIS AT THE END */}
+
       {showTransactionHistory && (
         <TransactionHistoryScreen onBack={() => setShowTransactionHistory(false)} />
       )}
