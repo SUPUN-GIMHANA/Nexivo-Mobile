@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "Nexivo",
+    "slug": "nexivo",
+    "version": "1.0.0",
+    "web": {
+      "favicon": "./assets/images/n-logo.png"
+    },
+    "experiments": {
+      "typedRoutes": true,
+      "tsconfigPaths": true
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font"
+    ],
+    "orientation": "portrait",
+    "icon": "./assets/images/n-logo.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/images/n-logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/n-logo.png",
+        "backgroundColor": "#ffffff"
+      }
+    }
+  }
+}
